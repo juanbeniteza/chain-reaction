@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff8e9" />
+    <title>Chain Reaction</title>
+    <link rel="icon" href="/chain.svg" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><img src="/chain.svg" alt="" />Chain<span>Reaction</span></h1>
+        <nav>
+          <button id="audio" title="Mute sound" aria-label="Mute sound"></button>
+          <button id="help" title="How to play" aria-label="How to play"></button>
+          <button id="share">Share</button>
+        </nav>
+      </header>
+      <section class="game" aria-label="Chain Reaction">
+        <div id="board">
+          <svg
+            id="room"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1000 620"
+            aria-label="Machine building area"
+          ></svg>
+          <div id="tools" hidden>
+            <button
+              id="left"
+              aria-label="Rotate counterclockwise"
+              title="Rotate left (Shift + R)"
+            ></button>
+            <button id="right" aria-label="Rotate clockwise" title="Rotate right (R)"></button>
+            <button id="delete" aria-label="Delete piece" title="Delete piece (Delete)"></button>
+          </div>
+          <span id="demoBadge">Demo</span>
+          <span id="feedback" role="status" hidden></span>
+          <div id="success" role="status" hidden>
+            <strong>Lights out!</strong>
+            <span></span>
+          </div>
+        </div>
+        <aside>
+          <div class="heading">
+            <h2>Parts</h2>
+            <span>Drag to add</span>
+          </div>
+          <div id="palette"></div>
+        </aside>
+        <div id="controls">
+          <button id="run">Run</button>
+          <button id="reset">Reset</button>
+          <div id="count"></div>
+          <div class="spacer"></div>
+          <button id="undo" title="Undo (Ctrl + Z)" aria-label="Undo"></button>
+          <button id="redo" title="Redo (Ctrl + Shift + Z)" aria-label="Redo"></button>
+          <button id="clear" title="Clear room" aria-label="Clear room">Clear</button>
+        </div>
+        <button id="demo">Watch demo</button>
+      </section>
+      <div id="notice" role="status" hidden></div>
+      <dialog>
+        <button id="close" aria-label="Close"></button>
+        <h2>How to play</h2>
+        <p>
+          The <b>red ball</b> always starts on the left. Get it to hit the switch or set off a chain that
+          does. A separate falling object won't count.
+        </p>
+        <p>
+          <b>Build</b> by dragging parts into the room. Select a piece to rotate or delete it. You can
+          also press <kbd>R</kbd>, <kbd>Shift + R</kbd> or <kbd>Delete</kbd>. Keep the marked area clear
+          until you press <b>Run</b>.
+        </p>
+        <p>
+          Ramps, springs and toasters stay in place. Seesaws pivot. Drop toast into a toaster, then hit
+          its red lever to launch it.
+        </p>
+        <p>
+          <b>Reset</b> returns you to your last build. <b>Share</b> copies a link to an editable copy.
+          <b>Watch demo</b> shows one working example and keeps your build safe.
+        </p>
+        <button id="gotIt">Got it!</button>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
